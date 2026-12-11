@@ -1,4 +1,4 @@
-* {
+   * {
     box-sizing: border-box;
 }
 
@@ -210,7 +210,7 @@ main {
     perspective: 1000px;
     animation: cardssurgindoparacima 2s ease;
     animation-timeline: view();
-    range: 20%;
+    animation-range: entry 0% cover 30%;
 }
 
 .card-3d {
@@ -397,7 +397,7 @@ main {
 .desenvolver {
     animation: movimento ease;
     animation-timeline: view();
-    range: 5%;
+    animation-range: 0% cover 30%;
 }
 
 .idealizar {
@@ -408,7 +408,7 @@ main {
     padding-left: 30rem;
     animation: cardssurgindolateralmenteesquerda ease;
     animation-timeline: view();
-    range: 10%;
+    range: 0% cover 35%
 }
 
 .evoluir {
@@ -419,7 +419,7 @@ main {
     padding-right: 50rem;
     animation: cardssurgindolateralmente ease;
     animation-timeline: view();
-    range: 5%;
+    animation-range: 0% cover 50%;
 }
 
 .desenvolver {
@@ -705,6 +705,33 @@ main {
 
 .habilidades {
     background-color: #050505;
+    height: 1500px;
+}
+
+.gray{
+    color: #777;
+}
+
+.cinzafosco{
+    color: #333;
+}
+
+
+.brancofosco{
+    color: rgba(245, 245, 245, 0.904);
+}
+.titulo-abaixo{
+    animation: cardssubindoparacima .5s ease;
+    animation-timeline: view();
+    h1{
+        pointer-events: none;
+              font-family: 'Neue Montreal', sans-serif;
+    font-size: clamp(4rem, 9vw, 8rem);
+    font-weight: 400;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+    line-height: 0.9;
+    }
 }
 
 
@@ -775,15 +802,16 @@ main {
 }
 
 .subtituloprojetos {
+    padding-left: 2rem;
     font-family: 'Neue Montreal', sans-serif;
     font-size: clamp(2rem, 5vw, 4rem);
     font-weight: 400;
     letter-spacing: -0.055em;
     text-transform: uppercase;
     line-height: 0.9;
-    animation: cardssurgindolateralmenteesquerda .3s ease;
+    animation: cardssurgindolateralmente .3s ease;
     animation-timeline: view();
-    range: entry 10%;
+    animation-range: 0% cover 40%;
 }
 
 .projetos-em-destaque {
@@ -801,6 +829,52 @@ main {
     padding: 4rem;
     margin-top: 2rem;
 }
+
+
+.habilidades-container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.habilidade-card{
+    padding: 2rem;
+    border-bottom: 1px solid #333;
+    
+    transition: all .5s ease;
+    .habilidade-icone{
+        pointer-events: none;
+    }
+    h3{
+        pointer-events: none;
+    }
+
+}
+
+
+.habilidade-card:hover{
+    border-bottom: 1px solid #f1f1f1;
+    background-color: black;
+}
+
+.experiencia{
+    .titulo-secao{
+        justify-content: center;
+    }
+}
+
+.quatro{
+    position: relative;
+    font-family: 'Neue Montreal', sans-serif;
+    font-size: clamp(4rem, 9vw, 8rem);
+    font-weight: 400;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+    line-height: 0.9;
+}
+
+
 
 @keyframes typing {
     0% {
@@ -894,7 +968,7 @@ main {
 @keyframes cardssurgindolateralmente {
     from {
         opacity: 0;
-        transform: translateX(-4rem);
+        transform: translateX(-2rem);
     }
 
     to {
@@ -1276,4 +1350,237 @@ main {
         top: 63%;
         left: 10%;
     }
+}
+
+
+/* COMPUTADORES MENORES: 1024px ATÉ 1279px */
+@media (min-width: 1024px) and (max-width: 1279px) {
+
+    .menu {
+        gap: 12px;
+    }
+
+    .inicio {
+        gap: 30px;
+        padding: 7rem 5%;
+    }
+
+    .inicio-visual {
+        flex-basis: 280px;
+    }
+
+    .card-3d {
+        width: 260px;
+        height: 320px;
+    }
+
+    .textoapresentacaoiniciodev h1 {
+        font-size: clamp(75px, 10vw, 120px);
+    }
+
+    .sobre-apresentacao {
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 30px;
+    }
+
+    .sobre-titulo h2 {
+        font-size: clamp(65px, 8vw, 105px);
+    }
+
+    .sobre-detalhes {
+        gap: 20px;
+    }
+
+    .habilidades {
+        height: auto;
+        min-height: 800px;
+        padding: 80px 5%;
+    }
+
+    .habilidades-container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .idealizar {
+        padding-left: 15vw;
+    }
+
+    .evoluir {
+        padding-right: 15vw;
+    }
+
+    .linha {
+        width: 90%;
+    }
+}
+
+
+/* MONITORES CONVENCIONAIS: 1280px ATÉ 1599px */
+@media (min-width: 1280px) and (max-width: 1599px) {
+
+    .inicio {
+        padding: 9rem 7%;
+        gap: 45px;
+    }
+
+    .inicio-visual {
+        flex-basis: 320px;
+    }
+
+    .card-3d {
+        width: 300px;
+        height: 360px;
+    }
+
+    .textoapresentacaoiniciodev h1 {
+        font-size: clamp(110px, 10.5vw, 155px);
+    }
+
+    .sobre-apresentacao {
+        grid-template-columns: 1.5fr 0.7fr;
+        gap: 40px;
+    }
+
+    .sobre-titulo h2 {
+        font-size: clamp(90px, 9vw, 140px);
+    }
+
+    .habilidades {
+        height: auto;
+        min-height: 900px;
+        padding: 100px 7%;
+    }
+
+    .habilidades-container {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 25px;
+    }
+
+    .idealizar {
+        padding-left: 20vw;
+    }
+
+    .evoluir {
+        padding-right: 25vw;
+    }
+
+    .linha {
+        width: min(1100px, 90%);
+    }
+}
+
+
+/* MONITORES GRANDES: 1600px OU MAIS */
+@media (min-width: 1600px) {
+
+    main {
+        max-width: 2200px;
+        margin: 0 auto;
+    }
+
+    .inicio {
+        padding: 10rem 8%;
+        gap: 80px;
+    }
+
+    .inicio-conteudo h1 {
+        font-size: clamp(70px, 5vw, 100px);
+    }
+
+    .inicio-visual {
+        flex-basis: 400px;
+    }
+
+    .card-3d {
+        width: 360px;
+        height: 430px;
+    }
+
+    .first {
+        height: min(900px, calc(100svh - 80px));
+    }
+
+    .textoapresentacaoiniciodev h1 {
+        font-size: clamp(160px, 9vw, 210px);
+    }
+
+    .sobre {
+        padding-left: 9%;
+        padding-right: 9%;
+    }
+
+    .sobre-apresentacao {
+        gap: 80px;
+    }
+
+    .sobre-titulo h2 {
+        font-size: clamp(140px, 8vw, 180px);
+    }
+
+    .habilidades {
+        height: auto;
+        min-height: 1000px;
+        padding: 120px 9%;
+    }
+
+    .habilidades-container {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 35px;
+        max-width: 1600px;
+        margin: 0 auto;
+    }
+
+    .linha {
+        width: min(1400px, 90%);
+    }
+
+    .idealizar {
+        padding-left: 25vw;
+    }
+
+    .evoluir {
+        padding-right: 30vw;
+    }
+
+    .container-cards-separacao {
+        max-width: 1600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+
+/* AJUSTES GERAIS PARA TELAS DESKTOP */
+@media (min-width: 1024px) {
+
+    .linha {
+        max-width: 100%;
+    }
+
+    .separacao {
+        height: auto;
+        min-height: 1000px;
+    }
+
+    .textoseparacao {
+        height: auto;
+        min-height: 900px;
+    }
+
+    .grupo-palavras div {
+        font-size: clamp(80px, 9vw, 150px);
+    }
+
+    .tres {
+        font-size: clamp(100px, 15vw, 250px);
+    }
+
+    .subtituloprojetos {
+        font-size: clamp(40px, 5vw, 80px);
+    }
+
 }
