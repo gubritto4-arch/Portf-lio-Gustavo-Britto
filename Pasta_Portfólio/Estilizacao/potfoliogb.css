@@ -23,6 +23,7 @@ h3,
 }
 
 .navegacao {
+    
     perspective: 1000px;
     display: flex;
     justify-content: space-between;
@@ -70,10 +71,6 @@ h3,
     padding: 10px;
     border: 1px solid transparent;
     border-radius: 12px;
-    background: linear-gradient(135deg,
-            rgba(255, 255, 255, 0.12),
-            transparent 45%,
-            rgba(94, 5, 177, 0.12));
     color: white;
     transition: all 0.3s ease;
 }
@@ -97,10 +94,7 @@ h3,
     padding: 0;
     border: 1px solid transparent;
     border-radius: 50%;
-    background: linear-gradient(135deg,
-            rgba(255, 255, 255, 0.12),
-            transparent 45%,
-            rgba(94, 5, 177, 0.12));
+   
     color: white;
     transition: all 0.3s ease;
 }
@@ -140,7 +134,7 @@ main {
 
     h1 {
         font-family: 'Neue Montreal', sans-serif;
-        font-size: clamp(4rem, 9vw, 8rem);
+        font-size: clamp(5rem, 9w, 8rem);
         font-weight: 400;
         letter-spacing: -0.055em;
         text-transform: uppercase;
@@ -225,12 +219,12 @@ main {
     border-radius: 25px;
     color: white;
     background: #050505;
-    box-shadow:
-        3px 3px 0 #555,
-        6px 6px 0 #333,
-        10px 12px 20px rgba(0, 0, 0, 0.9),
-        0 0 20px rgba(255, 255, 255, 0.2),
-        inset 0 0 20px rgba(255, 255, 255, 0.05);
+        box-shadow:
+            3px 3px 0 #555,
+            6px 6px 0 #333,
+            10px 12px 20px rgba(0, 0, 0, 0.9),
+            0 0 20px rgba(255, 255, 255, 0.2),
+            inset 0 0 20px rgba(255, 255, 255, 0.05);
     transform: rotateY(-20deg) rotateX(5deg) rotateZ(2deg);
     transform-style: preserve-3d;
     overflow: hidden;
@@ -860,18 +854,44 @@ main {
 
 .experiencia{
     .titulo-secao{
+        margin-left: 8rem;
         justify-content: center;
+        position: relative;
     }
 }
 
 .quatro{
+    z-index: -1px;
+    opacity: .4;
+    top: 5rem;
+    right: 12rem;
     position: relative;
     font-family: 'Neue Montreal', sans-serif;
-    font-size: clamp(4rem, 9vw, 8rem);
+    font-size: clamp(8rem, 18vw, 18rem);
     font-weight: 400;
     letter-spacing: -0.055em;
     text-transform: uppercase;
     line-height: 0.9;
+}
+
+
+.experiencia-data{
+    
+    font-family: 'Neue Montreal', sans-serif;
+    font-size: clamp(2rem, 4vw, 4rem);
+    font-weight: 400;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+    line-height: 0.9;
+}
+
+.experiencia-card{
+    border-right: 1px solid#f1f1f1;
+    width: 50rem;
+    border-bottom: 1px solid #333;
+    padding-left: 5rem;
+    padding-bottom: 1rem;
+    margin-top: 2rem;
 }
 
 
@@ -956,7 +976,7 @@ main {
 
 @keyframes movimento {
     from {
-        transform: translateX(-40%);
+        transform: translateX(-20%);
     }
 
     to {
