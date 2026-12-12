@@ -1,0 +1,30 @@
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores de código
+.vscode/
+.idea/
+
+# Arquivos temporários
+*.log
+*.tmp
+*.bak
+
+# Variáveis de ambiente
+.env
+.env.local
+
+# Dependências
+node_modules/
+
+# Pastas geradas
+dist/
+build/
+coverage/
+
+# Arquivos de backup
+*.old
+*.swp
