@@ -1,4 +1,10 @@
-   * {
+/* =========================================================
+   PORTFÓLIO GUSTAVO BRITTO — CSS RESPONSIVO
+   Sections em vh · tamanhos em vw · fontes fluidas com clamp()
+   ========================================================= */
+
+/* ---------- BASE ---------- */
+* {
     box-sizing: border-box;
 }
 
@@ -6,12 +12,17 @@ html {
     scroll-behavior: smooth;
 }
 
+/* clip (e não hidden) para não quebrar animation-timeline: view() */
+html,
+body {
+    overflow-x: clip;
+}
+
 body {
     font-family: 'DM Sans', sans-serif;
     margin: 0;
     background-color: #080808;
     color: white;
-
 }
 
 h1,
@@ -22,18 +33,26 @@ h3,
     font-family: 'Space Grotesk', sans-serif;
 }
 
+img,
+svg,
+video {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ---------- NAVEGAÇÃO ---------- */
 .navegacao {
-    
     perspective: 1000px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 0 10px gray;
+    gap: 2vw;
     width: 100%;
     position: fixed;
     top: 0;
     left: 0;
-    padding: 5px 15px;
+    padding: 1vh 2vw;
+    box-shadow: 0 0 10px gray;
     background: rgba(37, 37, 37, 0.75);
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
@@ -46,29 +65,30 @@ h3,
 
 .menu {
     display: flex;
-    gap: 25px;
+    gap: clamp(10px, 1.8vw, 30px);
     list-style: none;
     padding: 0;
+    margin: 0;
 }
 
 .menu a {
     display: inline-block;
-    text-decoration: none;
     color: white;
     padding: 10px;
+    font-size: clamp(12px, 1vw, 16px);
     border-bottom: 1px solid transparent;
     transition: all 0.3s ease;
 }
 
 .menu a:hover {
-    cursor: pointer;
     transform: translateY(-2px);
     border-bottom: 1px solid white;
 }
 
 .btn-curriculo {
-    margin-right: 15px;
-    padding: 10px;
+    margin-right: 1vw;
+    padding: 10px clamp(10px, 1vw, 16px);
+    font-size: clamp(12px, 1vw, 16px);
     border: 1px solid transparent;
     border-radius: 12px;
     color: white;
@@ -77,7 +97,6 @@ h3,
 
 .btn-curriculo:hover {
     transform: translateY(-2px);
-    cursor: pointer;
     color: gray;
     border: 1px solid white;
     background-color: white;
@@ -88,20 +107,19 @@ h3,
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 45px;
-    height: 45px;
-    margin-left: 15px;
+    width: clamp(40px, 3.2vw, 56px);
+    height: clamp(40px, 3.2vw, 56px);
+    margin-left: 1vw;
     padding: 0;
     border: 1px solid transparent;
     border-radius: 50%;
-   
     color: white;
+    font-size: clamp(18px, 1.4vw, 24px);
     transition: all 0.3s ease;
 }
 
 .logo:hover {
     transform: translateY(-3px);
-    cursor: pointer;
     background-color: white;
     border-radius: 12px;
     color: gray;
@@ -112,60 +130,123 @@ main {
     padding-top: 80px;
 }
 
-.inicio {
+/* ---------- HERO (CREATIVE / DEVELOPER) ---------- */
+.first {
+    position: relative;
+    height: calc(100vh - 80px);
+    height: calc(100svh - 80px);
+    min-height: 520px;
+    overflow: hidden;
+    background: #050505;
+}
 
+.hero-indice {
+    pointer-events: none;
+    position: absolute;
+    top: 4vh;
+    left: 5.5vw;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: clamp(10px, 0.8vw, 13px);
+    letter-spacing: 0.08em;
+}
+
+.textoapresentacaoiniciodev {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.textoapresentacaoiniciodev h1 {
+    position: absolute;
+    margin: 0;
+    color: #f5f5f5;
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(54px, 11.7vw, 210px);
+    font-weight: 400;
+    line-height: 0.82;
+    letter-spacing: -0.085em;
+    white-space: nowrap;
+}
+
+.textoapresentacaoiniciodev .creative {
+    top: 20%;
+    left: 5.5vw;
+}
+
+.textoapresentacaoiniciodev .developer {
+    top: 48%;
+    right: 5vw;
+}
+
+.hero-legenda {
+    pointer-events: none;
+    position: absolute;
+    z-index: 1;
+    color: #f1f1f1;
+    font-size: clamp(14px, 1.8vw, 28px);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    text-align: center;
+}
+
+.hero-legenda-topo {
+    top: 13%;
+    left: 32vw;
+}
+
+.hero-legenda-base {
+    top: 69%;
+    left: 17vw;
+}
+
+.scroll-indicador {
+    position: absolute;
+    right: 5.5vw;
+    bottom: 4vh;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: clamp(12px, 0.9vw, 15px);
+    text-decoration: none;
+    transition: gap 0.25s ease, color 0.25s ease;
+}
+
+.scroll-indicador:hover {
+    gap: 15px;
+    color: #fff;
+}
+
+.scroll-indicador span {
+    font-size: 1.4em;
+}
+
+/* ---------- INÍCIO ---------- */
+.inicio {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 60px;
-    min-height: calc(100vh - 80px);
-    padding: 10rem 7%;
-
+    gap: 4vw;
+    min-height: 100vh;
+    padding: 10vh 7vw;
 }
-
-.subtitulo {
-    pointer-events: none;
-    color: white;
-    font-size: 15px;
-}
-
-.texto-inicial {
-    pointer-events: none;
-
-    h1 {
-        font-family: 'Neue Montreal', sans-serif;
-        font-size: clamp(5rem, 9w, 8rem);
-        font-weight: 400;
-        letter-spacing: -0.055em;
-        text-transform: uppercase;
-        line-height: 0.9;
-    }
-}
-
 
 .inicio-conteudo {
     flex: 1;
     min-width: 0;
-    font-family: 'DM Sans', sans-serif;
     color: white;
-    padding: 0;
-    animation: cardssurgindolateralmente 2s ease;
+    animation: cardssurgindolateralmente 2s ease both;
     animation-timeline: view();
-    range: 20%;
+    animation-range: entry 0% cover 20%;
 }
-
-.inicio-conteudo h1 {
-    font-size: clamp(45px, 5vw, 70px);
-    line-height: 1.1;
-}
-
 
 .inicio-conteudo h2 {
-    font-size: 22px;
+    font-size: clamp(20px, 1.6vw, 30px);
 }
 
-.inicio-conteudo>p {
-    max-width: 500px;
+.inicio-conteudo p {
+    max-width: 36vw;
+    font-size: clamp(14px, 1.1vw, 18px);
     line-height: 1.7;
     color: #c0c0c0;
 }
@@ -174,7 +255,7 @@ main {
     display: flex;
     flex-wrap: wrap;
     gap: 15px;
-    padding-top: 2rem;
+    padding-top: 4vh;
 }
 
 .btn-principal,
@@ -183,8 +264,9 @@ main {
     padding: 12px 16px;
     border: 1px solid transparent;
     border-radius: 12px;
-    background-color: rgb(255, 255, 255);
+    background-color: white;
     color: black;
+    font-size: clamp(14px, 1vw, 17px);
     text-decoration: none;
     transition: all 0.3s ease;
 }
@@ -197,20 +279,20 @@ main {
 }
 
 .inicio-visual {
-    flex: 0 0 350px;
+    flex: 0 0 26vw;
     display: flex;
     justify-content: center;
     align-items: center;
     perspective: 1000px;
-    animation: cardssurgindoparacima 2s ease;
+    animation: cardssubindoparacima 2s ease both;
     animation-timeline: view();
     animation-range: entry 0% cover 30%;
 }
 
 .card-3d {
     pointer-events: none;
-    width: 320px;
-    height: 380px;
+    width: clamp(240px, 23vw, 400px);
+    height: clamp(285px, 27vw, 475px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -218,19 +300,16 @@ main {
     border: 1px solid rgba(255, 255, 255, 0.7);
     border-radius: 25px;
     color: white;
-    background: #050505;
-        box-shadow:
-            3px 3px 0 #555,
-            6px 6px 0 #333,
-            10px 12px 20px rgba(0, 0, 0, 0.9),
-            0 0 20px rgba(255, 255, 255, 0.2),
-            inset 0 0 20px rgba(255, 255, 255, 0.05);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), transparent 45%), #050505;
+    box-shadow:
+        3px 3px 0 #555,
+        6px 6px 0 #333,
+        10px 12px 20px rgba(0, 0, 0, 0.9),
+        0 0 20px rgba(255, 255, 255, 0.2),
+        inset 0 0 20px rgba(255, 255, 255, 0.05);
     transform: rotateY(-20deg) rotateX(5deg) rotateZ(2deg);
     transform-style: preserve-3d;
     overflow: hidden;
-    background: linear-gradient(135deg,
-            rgba(255, 255, 255, 0.12),
-            transparent 45%);
 }
 
 .card-3d-conteudo {
@@ -241,305 +320,25 @@ main {
 .card-3d-conteudo span {
     display: block;
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 110px;
+    font-size: clamp(70px, 7.5vw, 130px);
     font-weight: 600;
-    color: white;
     text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
 }
 
 .card-3d-conteudo p {
-    font-size: 11px;
-    color: white;
+    font-size: clamp(10px, 0.8vw, 13px);
     letter-spacing: 5px;
     text-shadow: 0 0 5px white;
     margin-top: 10px;
 }
 
-.dois {
-    pointer-events: none;
-    font-family: 'Neue Montreal', sans-serif;
-    font-size: clamp(4rem, 9vw, 8rem);
-    font-weight: 400;
-    letter-spacing: -0.055em;
-    text-transform: uppercase;
-    line-height: 0.9;
-}
-
-.titulo-secao {
-    pointer-events: none;
-    display: flex;
-    animation: cardssubindoparacima .3s ease;
-    animation-timeline: view();
-    range: 10%;
-
-    h2 {
-        font-family: 'Neue Montreal', sans-serif;
-        font-size: clamp(4rem, 9vw, 8rem);
-        font-weight: 400;
-        letter-spacing: -0.055em;
-        text-transform: uppercase;
-        line-height: 0.9;
-        padding-left: 3rem;
-    }
-
-    span {
-        padding: 3rem;
-        padding-top: 2rem;
-    }
-}
-
-.link-card {
-    border: 1px solid transparent;
-    border-radius: 12px;
-    background-color: rgb(94, 5, 177);
-    color: white;
-    text-decoration: none;
-    padding-top: 0;
-    margin-top: 0;
-    align-items: center;
-    text-align: center;
-
-}
-
-.link-card:hover {
-    cursor: pointer;
-    border-radius: 22px;
-    transform: translateY(-3px);
-    box-shadow: 0 0 15px rgba(94, 5, 177, 0.5);
-}
-
-
-
-.linha {
-    width: 1100px;
-}
-
-.hero-legenda {
-    pointer-events: none;
-}
-
-.first {
-
-    padding-top: 3rem;
-    text-align: center;
-    justify-content: center;
-    height: 700px;
-
-    .textoapresentacaoiniciodev {
-        margin-top: 2rem;
-        pointer-events: none;
-        font-size: 60px;
-        text-shadow: 0 0 15px white;
-
-    }
-
-    .creative {
-        margin-bottom: 0;
-        margin-right: 35rem;
-    }
-
-    .developer {
-        margin-top: 0;
-        margin-left: 27rem;
-    }
-}
-
-
-
-.separacao {
-    height: 1500px;
-    perspective: 1000px;
-
-}
-
-.textoseparacao {
-
-    pointer-events: none;
-    padding-top: 7rem;
-    text-align: center;
-    justify-content: center;
-    height: 1300px;
-    background-color: #080808;
-
-    .UNFORGETTABLE {
-        font-size: clamp(65px, 10vw, 145px);
-        font-family: 'DM Sans', sans-serif;
-
-        margin-top: 0;
-        letter-spacing: 8px;
-        animation: cardssubindoparacima ease;
-        animation-timeline: view();
-        range: 10%;
-    }
-
-    .making {
-        font-family: 'DM Sans', sans-serif;
-        font-size: 60px;
-        margin-bottom: 0;
-        margin: 0;
-        animation: cardssurgindolateralmente ease;
-        animation-timeline: view();
-        range: 5%;
-    }
-}
-
-.container-cards-separacao {
-    font-size: 57px;
-
-}
-
-.desenvolver {
-    animation: movimento 0.3s ease;
-    animation-timeline: view();
-    animation-range: 0% cover 30%;
-}
-
-.idealizar {
-    font-family: 'Neue Montreal', sans-serif;
-    letter-spacing: -0.055em;
-    text-transform: uppercase;
-    line-height: 0.9;
-    padding-left: 30rem;
-    animation: cardssurgindolateralmenteesquerda ease;
-    animation-timeline: view();
-    range: 0% cover 35%
-}
-
-.evoluir {
-    font-family: 'Neue Montreal', sans-serif;
-    letter-spacing: -0.055em;
-    text-transform: uppercase;
-    line-height: 0.9;
-    padding-right: 50rem;
-    animation: cardssurgindolateralmente ease;
-    animation-timeline: view();
-    animation-range: 0% cover 50%;
-}
-
-.desenvolver {
-    font-family: 'Neue Montreal', sans-serif;
-    letter-spacing: -0.055em;
-    text-transform: uppercase;
-    line-height: 0.9;
-}
-
-.destaqueroxo {
-    color: #a104d1;
-}
-
-
-.carrosel {
-    width: 100%;
-    height: 180px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-}
-
-.textoscarrosel {
-    pointer-events: none;
-    display: flex;
-    width: max-content;
-    animation: movimento 20s linear infinite;
-}
-
-.grupo-palavras {
-    font-family: 'Space Grotesk', sans-serif;
-    display: flex;
-    align-items: center;
-    gap: 50px;
-    padding-right: 50px;
-    flex-shrink: 0;
-
-}
-
-.grupo-palavras div {
-    font-size: 150px;
-    font-weight: 600;
-    opacity: 0.1;
-    color: white;
-    white-space: nowrap;
-}
-
-.container-cards-separacao {
-    margin-top: 5rem;
-
-}
-
-.card-separacao-1 {
-    border: 1px solid #a104d1;
-    border-radius: 12px;
-    width: 300px;
-    padding: 20px;
-    background-color: #17071b8f;
-    margin-bottom: 2rem;
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
-
-    h3 {
-        color: white;
-    }
-
-    p {
-        color: grey;
-    }
-
-    span {
-        font-size: 30px;
-        color: #a104d1;
-    }
-}
-
-
-.card-separacao-2 {
-    border: 1px solid #a104d1;
-    border-radius: 12px;
-    width: 300px;
-    padding: 20px;
-    background-color: #17071b8f;
-    margin-bottom: 2rem;
-
-    h3 {
-        color: white;
-    }
-
-    p {
-        color: grey;
-    }
-
-    span {
-        font-size: 30px;
-        color: #a104d1;
-    }
-}
-
-.card-separacao-3 {
-    border: 1px solid #a104d1;
-    border-radius: 12px;
-    width: 300px;
-    padding: 20px;
-    background-color: #17071b8f;
-    margin-bottom: 2rem;
-
-    h3 {
-        color: white;
-    }
-
-    p {
-        color: grey;
-    }
-
-    span {
-        font-size: 30px;
-        color: #a104d1;
-    }
-}
-
-
+/* ---------- SOBRE ---------- */
 .sobre {
     position: relative;
+    min-height: 100vh;
     background: #080808;
     color: #fff;
-    padding: 110px 7% 100px;
+    padding: 12vh 7vw 10vh;
     overflow: hidden;
 }
 
@@ -548,10 +347,11 @@ main {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 4vw;
     padding-bottom: 18px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.25);
     color: #888;
-    font-size: 11px;
+    font-size: clamp(9px, 0.8vw, 13px);
     letter-spacing: 2px;
 }
 
@@ -559,44 +359,36 @@ main {
     display: grid;
     grid-template-columns: 1.5fr 0.7fr;
     align-items: center;
-    gap: 50px;
-    padding: 110px 0 90px;
+    gap: 4vw;
+    padding: 12vh 0 10vh;
 }
 
 .sobre-titulo h2 {
     pointer-events: none;
-    range: entry 50%;
     font-family: 'DM Sans', sans-serif;
-    font-size: clamp(65px, 10vw, 145px);
+    font-size: clamp(50px, 9.5vw, 180px);
     font-weight: 400;
     letter-spacing: -0.09em;
     line-height: 0.85;
     margin: 0;
     white-space: nowrap;
-
-}
-
-.sobre-titulo h2 span {
-    color: #fff;
-
 }
 
 .sobre-texto {
-    max-width: 350px;
-    padding-top: 40px;
+    max-width: 26vw;
+    padding-top: 4vh;
 }
 
 .sobre-legenda {
-    font-size: 11px;
+    font-size: clamp(10px, 0.8vw, 13px);
     letter-spacing: 2px;
     color: #888;
 }
 
 .sobre-texto p {
     pointer-events: none;
-
     color: #aaa;
-    font-size: 16px;
+    font-size: clamp(14px, 1.1vw, 18px);
     line-height: 1.8;
     margin: 25px 0 30px;
 }
@@ -607,7 +399,7 @@ main {
     gap: 12px;
     color: white;
     text-decoration: none;
-    font-size: 14px;
+    font-size: clamp(13px, 1vw, 16px);
     transition: gap 0.3s ease;
 }
 
@@ -616,7 +408,7 @@ main {
 }
 
 .sobre-link span {
-    font-size: 18px;
+    font-size: 1.3em;
 }
 
 .sobre-frase {
@@ -624,12 +416,12 @@ main {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    padding: 35px 0;
+    gap: 2vw;
+    padding: 4vh 0;
     border-top: 1px solid rgba(255, 255, 255, 0.2);
     border-bottom: 1px solid rgba(255, 255, 255, 0.2);
     color: #333;
-    font-size: clamp(20px, 3.5vw, 48px);
+    font-size: clamp(16px, 3.5vw, 60px);
     font-weight: 600;
     letter-spacing: -2px;
     white-space: nowrap;
@@ -638,8 +430,8 @@ main {
 .sobre-detalhes {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 35px;
-    margin-top: 65px;
+    gap: 2.5vw;
+    margin-top: 7vh;
 }
 
 .sobre-detalhe {
@@ -650,39 +442,33 @@ main {
     padding-top: 20px;
     border-top: 1px solid rgba(255, 255, 255, 0.25);
     transition: border-color 0.3s ease;
+}
 
-    span {
-        pointer-events: none;
-    }
-
-    h3 {
-        pointer-events: none;
-    }
-
-    p {
-        pointer-events: none;
-    }
+.sobre-detalhe span,
+.sobre-detalhe h3,
+.sobre-detalhe p {
+    pointer-events: none;
 }
 
 .sobre-detalhe:hover {
     border-color: white;
 }
 
-.sobre-detalhe>span:first-child {
+.sobre-detalhe > span:first-child {
     color: #777;
     font-size: 11px;
 }
 
 .sobre-detalhe h3 {
     color: white;
-    font-size: 20px;
+    font-size: clamp(18px, 1.4vw, 24px);
     font-weight: 400;
     margin: 0 0 12px;
 }
 
 .sobre-detalhe p {
     color: #888;
-    font-size: 13px;
+    font-size: clamp(13px, 0.95vw, 16px);
     line-height: 1.6;
     margin: 0;
 }
@@ -697,935 +483,520 @@ main {
     color: white;
 }
 
-.habilidades {
-    background-color: #050505;
-    height: 1500px;
+/* ---------- SEPARAÇÃO (UNFORGETTABLE) ---------- */
+.separacao {
+    min-height: 100vh;
+    perspective: 1000px;
 }
 
-.gray{
+.textoseparacao {
+    pointer-events: none;
+    min-height: 100vh;
+    padding: 10vh 5vw;
+    text-align: center;
+    background-color: #080808;
+}
+
+.UNFORGETTABLE {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(36px, 10vw, 170px);
+    margin-top: 0;
+    letter-spacing: 0.06em;
+    animation: cardssubindoparacima ease both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+}
+
+.making {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(20px, 4vw, 70px);
+    margin: 0;
+    animation: cardssurgindolateralmente ease both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+}
+
+.container-cards-separacao {
+    margin-top: 10vh;
+    font-size: clamp(32px, 4vw, 70px);
+}
+
+.idealizar,
+.desenvolver,
+.evoluir {
+    font-family: 'Neue Montreal', sans-serif;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+    line-height: 0.9;
+}
+
+.idealizar {
+    padding-left: 25vw;
+    animation: cardssurgindolateralmenteesquerda ease both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 35%;
+}
+
+.desenvolver {
+    animation: movimento ease both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+}
+
+.evoluir {
+    padding-right: 30vw;
+    animation: cardssurgindolateralmente ease both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 50%;
+}
+
+/* ---------- TÍTULOS DE SEÇÃO ---------- */
+.titulo-secao {
+    pointer-events: none;
+    display: flex;
+    align-items: flex-start;
+    animation: cardssubindoparacima ease both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 25%;
+}
+
+.titulo-secao h2 {
+    font-family: 'Neue Montreal', sans-serif;
+    font-size: clamp(42px, 8vw, 150px);
+    font-weight: 400;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+    line-height: 0.9;
+    padding-left: 3vw;
+}
+
+.titulo-secao span {
+    padding: 3vw;
+    padding-top: 2vw;
+}
+
+.dois {
+    pointer-events: none;
+    font-family: 'Neue Montreal', sans-serif;
+    font-size: clamp(42px, 8vw, 150px);
+    font-weight: 400;
+    letter-spacing: -0.055em;
+    line-height: 0.9;
+}
+
+.gray {
     color: #777;
 }
 
-.cinzafosco{
+.cinzafosco {
     color: #333;
 }
 
-
-.brancofosco{
+.brancofosco {
     color: rgba(245, 245, 245, 0.904);
 }
-.titulo-abaixo{
-    animation: cardssubindoparacima .5s ease;
-    animation-timeline: view();
-    h1{
-        pointer-events: none;
-              font-family: 'Neue Montreal', sans-serif;
-    font-size: clamp(4rem, 9vw, 8rem);
-    font-weight: 400;
-    letter-spacing: -0.055em;
-    text-transform: uppercase;
-    line-height: 0.9;
-    }
+
+/* ---------- HABILIDADES ---------- */
+.habilidades {
+    min-height: 100vh;
+    background-color: #050505;
+    padding: 10vh 6vw;
 }
 
-
-.digitando {
-    background-color: black;
-    height: 200px;
-    align-items: center;
-    justify-content: center;
-    border-right: 2px solid #f1f1f1;
-    overflow: hidden;
-    white-space: nowrap;
-    animation: animacaotyping 5s forwards;
-    animation-timeline: view();
-    animation-range: entry 20% cover 50%;
-
-    h1 {
-        margin-top: 0;
-        padding-top: 3rem;
-        padding-left: 1rem;
-        font-family: 'Neue Montreal', sans-serif;
-        font-size: clamp(4rem, 9vw, 8rem);
-        font-weight: 400;
-        letter-spacing: -0.030em;
-        text-transform: uppercase;
-        line-height: 0.9;
-    }
+.habilidades-container {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2vw;
+    max-width: 1600px;
+    margin: 6vh auto;
 }
 
 .habilidade-card {
-    h3 {
-        margin-bottom: 0;
-    }
-}
-
-.projetos {
-    .projeto-info{
-        padding: 2rem;
-    }
-    .titulo-secao {
-        justify-content: space-between;
-    }
-
-    .link-card {
-        padding: 10px;
-        background-color: white;
-        color: black;
-        transition: all 0.5s ease;
-    }
-    .projeto-tecnologias{
-        margin-bottom: 2rem;
-    }
-    .link-card:hover {
-        transform: translateY(-2px);
-        cursor: pointer;
-        box-shadow: 0 0 5px white;
-    }
-    
-    .projeto-topo{
-        display: flex;
-    }
-    .projeto-visual{
-        padding-left: 2rem;
-        font-size: 40px;
-    }
-    .text-projeto-topo{
-        padding: 1rem;
-    }
-}
-
-.subtituloprojetos {
-    padding-left: 2rem;
-    font-family: 'Neue Montreal', sans-serif;
-    font-size: clamp(2rem, 5vw, 4rem);
-    font-weight: 400;
-    letter-spacing: -0.055em;
-    text-transform: uppercase;
-    line-height: 0.9;
-    animation: cardssurgindolateralmente .3s ease;
-    animation-timeline: view();
-    animation-range: 0% cover 40%;
-}
-
-.projetos-em-destaque {
-    padding-left: 13rem;
-}
-
-.tres {
-    font-family: 'Neue Montreal', sans-serif;
-
-    font-size: clamp(5rem, 25vw, 16rem);
-    font-weight: 400;
-    letter-spacing: -0.030em;
-    text-transform: uppercase;
-    line-height: 0.9;
-    padding: 4rem;
-    margin-top: 2rem;
-}
-
-
-.habilidades-container{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 2rem;
-}
-
-.habilidade-card{
-    padding: 2rem;
+    padding: 2vw;
     border-bottom: 1px solid #333;
-    
-    transition: all .5s ease;
-    .habilidade-icone{
-        pointer-events: none;
-    }
-    h3{
-        pointer-events: none;
-    }
-
+    font-size: clamp(14px, 1.1vw, 18px);
+    transition: all 0.5s ease;
 }
 
+.habilidade-card .habilidade-icone,
+.habilidade-card h3 {
+    pointer-events: none;
+}
 
-.habilidade-card:hover{
+.habilidade-card h3 {
+    margin-bottom: 0;
+}
+
+.habilidade-card:hover {
     border-bottom: 1px solid #f1f1f1;
     background-color: black;
 }
 
-.experiencia{
-    padding-bottom: 8rem;
-    .titulo-secao{
-        margin-left: 8rem;
-        justify-content: center;
-        position: relative;
-    }
+.titulo-abaixo {
+    display: flex;
+    gap: 2vw;
+    animation: cardssubindoparacima ease both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
 }
 
-.quatro{
-    z-index: -1px;
-    opacity: .4;
-    top: 5rem;
-    right: 12rem;
-    position: relative;
+.titulo-abaixo h1 {
+    pointer-events: none;
     font-family: 'Neue Montreal', sans-serif;
-    font-size: clamp(8rem, 18vw, 18rem);
+    font-size: clamp(36px, 7vw, 130px);
     font-weight: 400;
     letter-spacing: -0.055em;
     text-transform: uppercase;
     line-height: 0.9;
 }
 
-
-.experiencia-data{
-    
-    font-family: 'Neue Montreal', sans-serif;
-    font-size: clamp(2rem, 4vw, 4rem);
-    font-weight: 400;
-    letter-spacing: -0.055em;
-    text-transform: uppercase;
-    line-height: 0.9;
-
-   
-}
-
-.experiencia-card{
-    border-right: 1px solid#f1f1f1;
-    width: 50rem;
-    border-bottom: 1px solid #333;
-    padding-left: 5rem;
-    padding-bottom: 1rem;
-    margin-top: 2rem;
-    
-    span{
-        pointer-events: none;
-    }
-     h3{
-       pointer-events: none;
-    }
-
-    p{
-        pointer-events: none;
-    }
-}
-
-
-
-@keyframes typing {
-    0% {
-        border-right: 2px solid #f1f1f1;
-    }
-
-    50% {
-        border-right: 2px solid transparent;
-    }
-
-}
-
-@keyframes animacaotyping {
-    0% {
-        width: 0;
-    }
-
-    40% {
-        width: 30%;
-    }
-
-    60% {
-        width: 60%;
-    }
-
-    100% {
-        width: 100%;
-    }
-}
-
-
-@media (max-width: 800px) {
-    .sobre {
-        padding: 90px 6%;
-    }
-
-    .sobre-apresentacao {
-        grid-template-columns: 1fr;
-        gap: 30px;
-        padding: 80px 0 65px;
-    }
-
-    .sobre-titulo h2 {
-        font-size: clamp(55px, 11vw, 90px);
-        white-space: normal;
-    }
-
-    .sobre-texto {
-        max-width: 500px;
-        padding-top: 0;
-    }
-
-    .sobre-detalhes {
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-}
-
-@media (max-width: 480px) {
-    .sobre-topo {
-        font-size: 9px;
-    }
-
-    .sobre-titulo h2 {
-        font-size: 15vw;
-    }
-
-    .sobre-frase {
-        font-size: 17px;
-        letter-spacing: -1px;
-        gap: 10px;
-    }
-
-    .sobre-texto p {
-        font-size: 14px;
-    }
-}
-
-
-@keyframes movimento {
-    from {
-        transform: translateX(-10%);
-    }
-
-    to {
-        transform: translateX(0);
-    }
-}
-
-
-@keyframes cardssurgindolateralmente {
-    from {
-        opacity: 0;
-        transform: translateX(-2rem);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-
-@keyframes cardssurgindolateralmenteesquerda {
-    from {
-        opacity: 0;
-        transform: translateX(3rem);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-
-@keyframes cardssubindoparacima {
-    from {
-        opacity: 0;
-        transform: translateY(10rem);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-}
-
-@keyframes cardssurgindo {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-
-}
-
-
-@keyframes animacaoborda {
-    0% {
-        border-bottom-color: transparent;
-    }
-
-    100% {
-        border-bottom-color: white;
-    }
-}
-
-@media (max-width: 1024px) {
-    .navegacao {
-        gap: 18px;
-    }
-
-    .menu {
-        gap: 12px;
-    }
-
-    .menu a {
-        font-size: 12px;
-    }
-
-    .inicio {
-        gap: 30px;
-        padding-left: 5%;
-        padding-right: 5%;
-    }
-
-    .inicio-visual {
-        flex-basis: 300px;
-    }
-
-    .card-3d {
-        width: 270px;
-        height: 330px;
-    }
-}
-
-@media (max-width: 768px) {
-    .navegacao {
-        flex-wrap: wrap;
-        padding: 10px 15px;
-    }
-
-    .menu {
-        order: 3;
-        width: 100%;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 10px 15px;
-        margin: 5px 0;
-    }
-
-    .btn-curriculo {
-        margin-left: auto;
-    }
-
-    main {
-        padding-top: 125px;
-    }
-
-    .inicio {
-        min-height: auto;
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 60px 25px;
-    }
-
-    .inicio-conteudo {
-        width: 100%;
-    }
-
-    .inicio-conteudo h1 {
-        font-size: clamp(42px, 8vw, 60px);
-    }
-
-    .inicio-visual {
-        width: 100%;
-        flex: none;
-        margin-top: 30px;
-    }
-
-    .card-3d {
-        width: 280px;
-        height: 320px;
-    }
-}
-
-@media (max-width: 480px) {
-    .menu {
-        justify-content: flex-start;
-        gap: 8px 12px;
-    }
-
-    .menu a {
-        font-size: 11px;
-        padding: 7px;
-    }
-
-    .logo {
-        font-size: 25px;
-    }
-
-    .btn-curriculo {
-        padding: 8px 12px;
-        font-size: 11px;
-    }
-
-    main {
-        padding-top: 135px;
-    }
-
-    .inicio {
-        padding: 45px 20px;
-    }
-
-    .subtitulo {
-        font-size: 9px;
-        letter-spacing: 2px;
-    }
-
-    .inicio-conteudo h1 {
-        font-size: clamp(39px, 11vw, 48px);
-        letter-spacing: -2px;
-    }
-
-    .inicio-conteudo h2 {
-        font-size: 15px;
-    }
-
-    .inicio-conteudo>p {
-        font-size: 13px;
-    }
-
-    .inicio-botoes {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .btn-principal,
-    .btn-secundario {
-        text-align: center;
-        width: 100%;
-    }
-
-    .card-3d {
-        width: 100%;
-        max-width: 280px;
-        height: 280px;
-    }
-
-    .card-3d-conteudo span {
-        font-size: 75px;
-    }
-}
-
-
-
-.first {
-    position: relative;
-    min-height: calc(100vh - 80px);
-    height: min(820px, calc(100vh - 80px));
-    padding: 0;
-    margin: 0;
-    overflow: hidden;
-    display: block;
-    text-align: left;
-    background: #050505;
-}
-
-
-.hero-indice {
-    pointer-events: none;
-    position: absolute;
-    top: 34px;
-    left: 5.5%;
-    color: rgba(255, 255, 255, 0.62);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 11px;
-    letter-spacing: 0.08em;
-}
-
-.textoapresentacaoiniciodev {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    text-shadow: none;
-    font-family: 'DM Sans', sans-serif;
-}
-
-.textoapresentacaoiniciodev h1 {
-    position: absolute;
-    margin: 0;
-    color: #f5f5f5;
-    font-family: 'DM Sans', sans-serif;
-    font-size: clamp(76px, 11.7vw, 168px);
-    font-weight: 400;
-    line-height: 0.82;
-    letter-spacing: -0.085em;
-    white-space: nowrap;
-    text-shadow: none;
-}
-
-.textoapresentacaoiniciodev .creative {
-    top: 20%;
-    left: 5.5%;
-    margin: 0;
-}
-
-.textoapresentacaoiniciodev .developer {
-    top: 48%;
-    right: 5%;
-    margin: 0;
-}
-
-.hero-legenda {
-    position: absolute;
-    z-index: 1;
-    color: #f1f1f1;
-    font-family: 'DM Sans', sans-serif;
-    font-size: clamp(15px, 2vw, 25px);
-    font-weight: 400;
-    line-height: 0.98;
-    letter-spacing: -0.045em;
-    text-align: center;
-}
-
-.hero-legenda-topo {
-    top: 13%;
-    left: 32%;
-}
-
-.hero-legenda-base {
-    top: 69%;
-    left: 17%;
-}
-
-.scroll-indicador {
-    position: absolute;
-    right: 5.5%;
-    bottom: 34px;
-    display: inline-flex;
+/* ---------- DIGITANDO ---------- */
+.digitando {
+    display: flex;
     align-items: center;
-    gap: 9px;
-    color: rgba(255, 255, 255, 0.78);
-    font-size: 12px;
+    min-height: 25vh;
+    background-color: black;
+    border-right: 2px solid #f1f1f1;
+    overflow: hidden;
+    white-space: nowrap;
+    animation: animacaotyping 5s forwards, typing 0.8s step-end infinite;
+    animation-timeline: view(), auto;
+    animation-range: entry 20% cover 50%, normal;
+}
+
+.digitando h1 {
+    margin: 0;
+    padding-left: 2vw;
+    font-family: 'Neue Montreal', sans-serif;
+    font-size: clamp(34px, 8vw, 150px);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    line-height: 0.9;
+}
+
+/* ---------- PROJETOS ---------- */
+.projetos {
+    min-height: 100vh;
+    padding: 10vh 6vw;
+}
+
+.projetos .titulo-secao {
+    justify-content: space-between;
+    align-items: center;
+}
+
+.projetos-em-destaque {
+    padding-left: 5vw;
+}
+
+.tres {
+    font-family: 'Neue Montreal', sans-serif;
+    font-size: clamp(80px, 15vw, 280px);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 0.9;
+    padding: 2vw;
+}
+
+.subtituloprojetos {
+    padding-left: 2vw;
+    font-family: 'Neue Montreal', sans-serif;
+    font-size: clamp(28px, 5vw, 90px);
+    font-weight: 400;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+    line-height: 0.9;
+    animation: cardssurgindolateralmente ease both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+}
+
+.projeto-card {
+    max-width: 40vw;
+    margin-top: 6vh;
+    border: 1px solid #252525;
+    border-radius: 12px;
+}
+
+.projeto-topo {
+    display: flex;
+    align-items: center;
+}
+
+.projeto-visual {
+    padding-left: 2vw;
+    font-size: clamp(32px, 2.8vw, 50px);
+}
+
+.text-projeto-topo {
+    display: flex;
+    gap: 1vw;
+    padding: 1rem;
+    font-size: clamp(11px, 0.8vw, 14px);
+    color: #888;
+}
+
+.projeto-info {
+    padding: 2vw;
+}
+
+.projeto-info h3 {
+    font-size: clamp(20px, 1.8vw, 32px);
+}
+
+.projeto-info p {
+    color: #aaa;
+    font-size: clamp(14px, 1vw, 17px);
+    line-height: 1.7;
+}
+
+.projeto-tecnologias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 4vh;
+    color: #888;
+    font-size: clamp(12px, 0.9vw, 15px);
+}
+
+.link-card {
+    display: inline-block;
+    padding: 10px 14px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background-color: white;
+    color: black;
     text-decoration: none;
-    transition: gap 0.25s ease, color 0.25s ease;
+    text-align: center;
+    transition: all 0.5s ease;
 }
 
-.scroll-indicador:hover {
+.link-card:hover {
+    border-radius: 22px;
+    transform: translateY(-2px);
+    box-shadow: 0 0 5px white;
+}
+
+/* ---------- EXPERIÊNCIA ---------- */
+.experiencia {
+    min-height: 100vh;
+    padding: 10vh 6vw 14vh;
+}
+
+.experiencia .titulo-secao {
+    justify-content: center;
+    position: relative;
+}
+
+.quatro {
+    position: relative;
+    z-index: -1;
+    top: 8vh;
+    right: 8vw;
+    opacity: 0.4;
+    font-family: 'Neue Montreal', sans-serif;
+    font-size: clamp(90px, 18vw, 320px);
+    font-weight: 400;
+    letter-spacing: -0.055em;
+    line-height: 0.9;
+}
+
+.experiencia-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.experiencia-card {
+    width: 100%;
+    max-width: 55vw;
+    margin-top: 4vh;
+    padding: 0 0 2vh 5vw;
+    border-right: 1px solid #f1f1f1;
+    border-bottom: 1px solid #333;
+}
+
+.experiencia-card span,
+.experiencia-card h3,
+.experiencia-card p {
+    pointer-events: none;
+}
+
+.experiencia-card h3 {
+    font-size: clamp(18px, 1.6vw, 28px);
+}
+
+.experiencia-card p {
+    color: #aaa;
+    font-size: clamp(14px, 1vw, 17px);
+}
+
+.experiencia-data {
+    font-family: 'Neue Montreal', sans-serif;
+    font-size: clamp(26px, 4vw, 70px);
+    font-weight: 400;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+    line-height: 0.9;
+}
+
+.experiencia-status {
+    color: #888;
+    font-size: clamp(12px, 0.9vw, 15px);
+}
+
+.estatisticas-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5vw;
+    max-width: 70vw;
+    margin: 10vh auto 0;
+    padding-top: 4vh;
+    border-top: 1px solid #252525;
+}
+
+.estatistica-card {
+    position: relative;
+    min-height: 22vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(15px, 2vw, 35px);
+    overflow: hidden;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.008));
+    border: 1px solid #292929;
+    border-radius: 12px;
+    transition: 0.35s ease;
+}
+
+.estatistica-card h3,
+.estatistica-card p {
+    pointer-events: none;
+    position: relative;
+    z-index: 1;
+    margin: 0;
+}
+
+.estatistica-card::before {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    right: -55px;
+    top: -55px;
+    background: white;
+    filter: blur(75px);
+    opacity: 0;
+    transition: 0.4s ease;
+}
+
+.estatistica-card:hover {
+    transform: translateY(-6px);
+    background: #101010;
+}
+
+.estatistica-card:hover::before {
+    opacity: 0.35;
+}
+
+.estatistica-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(28px, 5vw, 90px);
+    font-weight: 500;
+    letter-spacing: -0.06em;
+    color: #f5f5f5;
+}
+
+.estatistica-card p {
+    color: #888;
+    font-size: clamp(10px, 1vw, 16px);
+    letter-spacing: 0.3px;
+}
+
+/* ---------- CONTATO ---------- */
+.contato {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: #050505;
+    color: white;
+    padding: 12vh 7vw 8vh;
+    border-top: 1px solid #252525;
+    animation: cardssubindoparacima ease both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 20%;
+}
+
+.contato-container {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 4vw;
+}
+
+.contato-conteudo {
+    max-width: 55vw;
+}
+
+.contato-conteudo span,
+.contato-conteudo h2,
+.contato-conteudo p {
+    pointer-events: none;
+}
+
+.contato-conteudo span {
+    display: block;
+    color: #777;
+    font-size: clamp(10px, 0.8vw, 13px);
+    letter-spacing: 2px;
+    margin-bottom: 4vh;
+}
+
+.contato-conteudo h2 {
+    font-family: 'Neue Montreal', 'Space Grotesk', sans-serif;
+    font-size: clamp(40px, 6.5vw, 120px);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    margin: 0;
+}
+
+.contato-conteudo p {
+    color: #888;
+    font-size: clamp(14px, 1.1vw, 18px);
+    line-height: 1.7;
+    margin: 4vh 0;
+}
+
+.contato-redes {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 15px;
-    color: #fff;
+    min-width: 120px;
 }
 
-.scroll-indicador span {
-    font-size: 17px;
+.contato-redes a {
+    color: #777;
+    text-decoration: none;
+    font-size: clamp(13px, 1vw, 17px);
+    transition: 0.3s ease;
 }
 
-@media (max-width: 768px) {
-    .first {
-        min-height: 650px;
-        height: calc(100svh - 125px);
-    }
-
-    .hero-indice {
-        top: 25px;
-        left: 6%;
-    }
-
-    .textoapresentacaoiniciodev h1 {
-        font-size: clamp(64px, 14vw, 112px);
-        letter-spacing: -0.075em;
-    }
-
-    .textoapresentacaoiniciodev .creative {
-        top: 25%;
-        left: 5%;
-    }
-
-    .textoapresentacaoiniciodev .developer {
-        top: 45%;
-        right: 4%;
-    }
-
-    .hero-legenda-topo {
-        top: 15%;
-        left: 42%;
-    }
-
-    .hero-legenda-base {
-        top: 65%;
-        left: 12%;
-    }
-
-    .scroll-indicador {
-        right: 6%;
-        bottom: 25px;
-    }
+.contato-redes a:hover {
+    color: white;
+    transform: translateX(5px);
 }
 
-@media (max-width: 480px) {
-    .first {
-        min-height: 570px;
-    }
-
-    .textoapresentacaoiniciodev h1 {
-        font-size: clamp(58px, 15vw, 76px);
-    }
-
-    .textoapresentacaoiniciodev .creative {
-        top: 29%;
-        left: 5%;
-    }
-
-    .textoapresentacaoiniciodev .developer {
-        top: 46%;
-        right: 3%;
-    }
-
-    .hero-legenda {
-        font-size: 15px;
-    }
-
-    .hero-legenda-topo {
-        top: 18%;
-        left: 47%;
-    }
-
-    .hero-legenda-base {
-        top: 63%;
-        left: 10%;
-    }
-}
-
-
-/* COMPUTADORES MENORES: 1024px ATÉ 1279px */
-@media (min-width: 1024px) and (max-width: 1279px) {
-
-    .menu {
-        gap: 12px;
-    }
-
-    .inicio {
-        gap: 30px;
-        padding: 7rem 5%;
-    }
-
-    .inicio-visual {
-        flex-basis: 280px;
-    }
-
-    .card-3d {
-        width: 260px;
-        height: 320px;
-    }
-
-    .textoapresentacaoiniciodev h1 {
-        font-size: clamp(75px, 10vw, 120px);
-    }
-
-    .sobre-apresentacao {
-        grid-template-columns: 1.2fr 0.8fr;
-        gap: 30px;
-    }
-
-    .sobre-titulo h2 {
-        font-size: clamp(65px, 8vw, 105px);
-    }
-
-    .sobre-detalhes {
-        gap: 20px;
-    }
-
-    .habilidades {
-        height: auto;
-        min-height: 800px;
-        padding: 80px 5%;
-    }
-
-    .habilidades-container {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px;
-    }
-
-    .idealizar {
-        padding-left: 15vw;
-    }
-
-    .evoluir {
-        padding-right: 15vw;
-    }
-
-    .linha {
-        width: 90%;
-    }
-}
-
-
-/* MONITORES CONVENCIONAIS: 1280px ATÉ 1599px */
-@media (min-width: 1280px) and (max-width: 1599px) {
-
-    .inicio {
-        padding: 9rem 7%;
-        gap: 45px;
-    }
-
-    .inicio-visual {
-        flex-basis: 320px;
-    }
-
-    .card-3d {
-        width: 300px;
-        height: 360px;
-    }
-
-    .textoapresentacaoiniciodev h1 {
-        font-size: clamp(110px, 10.5vw, 155px);
-    }
-
-    .sobre-apresentacao {
-        grid-template-columns: 1.5fr 0.7fr;
-        gap: 40px;
-    }
-
-    .sobre-titulo h2 {
-        font-size: clamp(90px, 9vw, 140px);
-    }
-
-    .habilidades {
-        height: auto;
-        min-height: 900px;
-        padding: 100px 7%;
-    }
-
-    .habilidades-container {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 25px;
-    }
-
-    .idealizar {
-        padding-left: 20vw;
-    }
-
-    .evoluir {
-        padding-right: 25vw;
-    }
-
-    .linha {
-        width: min(1100px, 90%);
-    }
-}
-
-
-/* MONITORES GRANDES: 1600px OU MAIS */
-@media (min-width: 1600px) {
-
-    main {
-        max-width: 2200px;
-        margin: 0 auto;
-    }
-
-    .inicio {
-        padding: 10rem 8%;
-        gap: 80px;
-    }
-
-    .inicio-conteudo h1 {
-        font-size: clamp(70px, 5vw, 100px);
-    }
-
-    .inicio-visual {
-        flex-basis: 400px;
-    }
-
-    .card-3d {
-        width: 360px;
-        height: 430px;
-    }
-
-    .first {
-        height: min(900px, calc(100svh - 80px));
-    }
-
-    .textoapresentacaoiniciodev h1 {
-        font-size: clamp(160px, 9vw, 210px);
-    }
-
-    .sobre {
-        padding-left: 9%;
-        padding-right: 9%;
-    }
-
-    .sobre-apresentacao {
-        gap: 80px;
-    }
-
-    .sobre-titulo h2 {
-        font-size: clamp(140px, 8vw, 180px);
-    }
-
-    .habilidades {
-        height: auto;
-        min-height: 1000px;
-        padding: 120px 9%;
-    }
-
-    .habilidades-container {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 35px;
-        max-width: 1600px;
-        margin: 0 auto;
-    }
-
-    .linha {
-        width: min(1400px, 90%);
-    }
-
-    .idealizar {
-        padding-left: 25vw;
-    }
-
-    .evoluir {
-        padding-right: 30vw;
-    }
-
-    .container-cards-separacao {
-        max-width: 1600px;
-        margin-left: auto;
-        margin-right: auto;
-    }
-}
-
-
-/* AJUSTES GERAIS PARA TELAS DESKTOP */
-@media (min-width: 1024px) {
-
-    .linha {
-        max-width: 100%;
-    }
-
-    .separacao {
-        height: auto;
-        min-height: 1000px;
-    }
-
-    .textoseparacao {
-        height: auto;
-        min-height: 900px;
-    }
-
-    .grupo-palavras div {
-        font-size: clamp(80px, 9vw, 150px);
-    }
-
-    .tres {
-        font-size: clamp(100px, 15vw, 250px);
-    }
-
-    .subtituloprojetos {
-        font-size: clamp(40px, 5vw, 80px);
-    }
-
-}
-
-
+/* ---------- RODAPÉ ---------- */
 .rodape {
     background-color: #050505;
     color: white;
-    padding: 80px 7% 25px;
+    padding: 10vh 7vw 3vh;
     border-top: 1px solid #252525;
-    animation: cardssubindoparacima .3s ease;
+    animation: cardssubindoparacima ease both;
     animation-timeline: view();
     animation-range: entry 0% cover 30%;
 }
@@ -1633,35 +1004,27 @@ main {
 .rodape-topo {
     display: grid;
     grid-template-columns: 1.5fr 1fr 1fr 1fr;
-    gap: 40px;
-    padding-bottom: 80px;
-  
-    p{
-        pointer-events: none;
+    gap: 3vw;
+    padding-bottom: 10vh;
+}
 
-    }
-    span{
-        pointer-events: none;
-
-    }
+.rodape-topo p,
+.rodape-topo span {
+    pointer-events: none;
 }
 
 .rodape-marca a {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 45px;
+    font-size: clamp(36px, 3.2vw, 60px);
     font-weight: 600;
     color: white;
     text-decoration: none;
-    letter-spacing: -4px;
-}
-
-.rodape-centro h1 span {
-    pointer-events: none;
+    letter-spacing: -0.09em;
 }
 
 .rodape-marca p {
     color: #777;
-    font-size: 13px;
+    font-size: clamp(12px, 0.95vw, 16px);
     line-height: 1.7;
     margin-top: 15px;
 }
@@ -1669,7 +1032,7 @@ main {
 .rodape-label {
     display: block;
     color: #666;
-    font-size: 10px;
+    font-size: clamp(9px, 0.75vw, 12px);
     letter-spacing: 2px;
     margin-bottom: 25px;
 }
@@ -1685,9 +1048,9 @@ main {
 .rodape-social a {
     color: #aaa;
     text-decoration: none;
-    font-size: 13px;
+    font-size: clamp(12px, 0.95vw, 16px);
     margin-bottom: 13px;
-    transition: all .3s ease;
+    transition: all 0.3s ease;
 }
 
 .rodape-navegacao a:hover,
@@ -1704,12 +1067,12 @@ main {
 .rodape-voltar a {
     color: white;
     text-decoration: none;
-    font-size: 11px;
+    font-size: clamp(10px, 0.8vw, 13px);
     letter-spacing: 1px;
     height: fit-content;
     padding-bottom: 8px;
     border-bottom: 1px solid #555;
-    transition: all .3s ease;
+    transition: all 0.3s ease;
 }
 
 .rodape-voltar a:hover {
@@ -1721,50 +1084,146 @@ main {
     overflow: hidden;
     border-top: 1px solid #252525;
     border-bottom: 1px solid #252525;
-    padding: 35px 0;
+    padding: 4vh 0;
 }
 
 .rodape-centro h1 {
+    pointer-events: none;
     font-family: 'Neue Montreal', sans-serif;
-    font-size: clamp(55px, 12.5vw, 190px);
+    font-size: clamp(48px, 12.5vw, 240px);
     font-weight: 400;
     letter-spacing: -0.085em;
-    line-height: .85;
+    line-height: 0.85;
     text-align: center;
     white-space: nowrap;
     margin: 0;
     color: #f1f1f1;
-        pointer-events: none;
-    animation: cardssubindoparacima .3s ease;
+    animation: cardssubindoparacima ease both;
     animation-timeline: view();
     animation-range: entry 0% cover 30%;
 }
 
 .rodape-base {
-    
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 20px;
-    padding-top: 25px;
+    gap: 2vw;
+    padding-top: 3vh;
     color: #666;
-    font-size: 9px;
+    font-size: clamp(9px, 0.7vw, 12px);
     letter-spacing: 1.2px;
-    span{
-        pointer-events: none;
+}
+
+.rodape-base span {
+    pointer-events: none;
+}
+
+/* =========================================================
+   ANIMAÇÕES
+   ========================================================= */
+@keyframes typing {
+    0%, 100% { border-right-color: #f1f1f1; }
+    50% { border-right-color: transparent; }
+}
+
+@keyframes animacaotyping {
+    0% { width: 0; }
+    40% { width: 30%; }
+    60% { width: 60%; }
+    100% { width: 100%; }
+}
+
+@keyframes movimento {
+    from { transform: translateX(-10%); }
+    to { transform: translateX(0); }
+}
+
+@keyframes cardssurgindolateralmente {
+    from { opacity: 0; transform: translateX(-2rem); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes cardssurgindolateralmenteesquerda {
+    from { opacity: 0; transform: translateX(3rem); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes cardssubindoparacima {
+    from { opacity: 0; transform: translateY(10rem); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+
+/* ---------- MONITORES GRANDES (1600px+) ---------- */
+@media (min-width: 1600px) {
+    main {
+        max-width: 2200px;
+        margin: 0 auto;
     }
 }
 
-@media (max-width: 768px) {
+/* ---------- NOTEBOOKS / TABLETS DEITADOS (até 1279px) ---------- */
+@media (max-width: 1279px) {
+    .habilidades-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 
-    .rodape {
-        padding: 60px 6% 25px;
+    .sobre-apresentacao {
+        grid-template-columns: 1.2fr 0.8fr;
+    }
+
+    .idealizar {
+        padding-left: 15vw;
+    }
+
+    .evoluir {
+        padding-right: 15vw;
+    }
+}
+
+/* ---------- TABLETS (até 1024px) ---------- */
+@media (max-width: 1024px) {
+    .inicio {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: 6vh;
+    }
+
+    .inicio-conteudo p {
+        max-width: 80vw;
+        margin: 0 auto;
+    }
+
+    .inicio-botoes {
+        justify-content: center;
+    }
+
+    .inicio-visual {
+        flex: none;
+    }
+
+    .sobre-texto {
+        max-width: 60vw;
+    }
+
+    .projeto-card {
+        max-width: 70vw;
+    }
+
+    .experiencia-card {
+        max-width: 80vw;
+    }
+
+    .estatisticas-container {
+        max-width: 85vw;
     }
 
     .rodape-topo {
         grid-template-columns: 1fr 1fr;
-        gap: 45px 25px;
-        padding-bottom: 55px;
     }
 
     .rodape-marca {
@@ -1774,318 +1233,241 @@ main {
     .rodape-voltar {
         justify-content: flex-start;
     }
+}
 
-    .rodape-base {
+/* ---------- CELULARES E TABLETS PEQUENOS (até 800px) ---------- */
+@media (max-width: 800px) {
+    .sobre-apresentacao {
+        grid-template-columns: 1fr;
+        padding: 8vh 0 6vh;
+    }
+
+    .sobre-titulo h2 {
+        font-size: clamp(48px, 13vw, 100px);
+        white-space: normal;
+    }
+
+    .sobre-texto {
+        max-width: 100%;
+        padding-top: 0;
+    }
+
+    .sobre-detalhes {
+        grid-template-columns: 1fr;
+        gap: 4vh;
+    }
+}
+
+/* ---------- CELULARES (até 768px) ---------- */
+@media (max-width: 768px) {
+    .navegacao {
+        flex-wrap: wrap;
+        padding: 1vh 4vw;
+    }
+
+    .menu {
+        order: 3;
+        width: 100%;
+        gap: 4vw;
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: none;
+    }
+
+    .menu::-webkit-scrollbar {
+        display: none;
+    }
+
+    .menu a {
+        font-size: 3.4vw;
+        padding: 8px 0;
+    }
+
+    .btn-curriculo {
+        margin-left: auto;
+        font-size: 3.4vw;
+    }
+
+    main {
+        padding-top: 110px;
+    }
+
+    .first {
+        height: calc(100svh - 110px);
+    }
+
+    .textoapresentacaoiniciodev h1 {
+        font-size: 15vw;
+        letter-spacing: -0.075em;
+    }
+
+    .textoapresentacaoiniciodev .creative {
+        top: 27%;
+        left: 5vw;
+    }
+
+    .textoapresentacaoiniciodev .developer {
+        top: 46%;
+        right: 4vw;
+    }
+
+    .hero-legenda {
+        font-size: 4vw;
+    }
+
+    .hero-legenda-topo {
+        top: 15%;
+        left: 45vw;
+    }
+
+    .hero-legenda-base {
+        top: 64%;
+        left: 10vw;
+    }
+
+    .inicio-botoes {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-principal,
+    .btn-secundario {
+        width: 100%;
+        text-align: center;
+    }
+
+    .card-3d {
+        width: 68vw;
+        height: 80vw;
+        max-width: 320px;
+        max-height: 380px;
+    }
+
+    .idealizar,
+    .evoluir {
+        padding: 0;
+    }
+
+    .habilidades-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3vw;
+    }
+
+    .habilidade-card {
+        padding: 4vw;
+    }
+
+    .titulo-secao h2 {
+        padding-left: 0;
+    }
+
+    .projetos .titulo-secao {
         flex-direction: column;
         align-items: flex-start;
-        gap: 12px;
     }
 
-    .rodape-centro {
-        padding: 30px 0;
-    }
-}
-
-@media (max-width: 480px) {
-
-    .rodape-centro h1 {
-        font-size: 13vw;
+    .projetos-em-destaque {
+        padding-left: 0;
     }
 
-    .rodape-topo {
-        gap: 35px 15px;
+    .projeto-card {
+        max-width: 100%;
     }
 
-    .rodape-label {
-        font-size: 9px;
+    .projeto-info {
+        padding: 5vw;
     }
 
-    .rodape-navegacao a,
-    .rodape-social a {
-        font-size: 12px;
-    }
-}
-
-
-.contato {
-    background: #050505;
-    color: white;
-    padding: 100px 7% 70px;
-    border-top: 1px solid #252525;
-    animation: cardssubindoparacima .3s ease;
-    animation-timeline: view();
-    animation-range: entry 0% cover 20%;
-}
-
-.contato-estatisticas {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-    padding-bottom: 100px;
-    border-bottom: 1px solid #252525;
-}
-
-.estatistica h3 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(35px, 4vw, 55px);
-    font-weight: 500;
-    letter-spacing: -3px;
-    margin: 0 0 10px;
-}
-
-.estatistica h3 span {
-    color: #a104d1;
-}
-
-.estatistica p {
-    color: #777;
-    font-size: 14px;
-    margin: 0;
-}
-
-.contato-conteudo {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 40px;
-    padding-top: 100px;
-    span{
-        pointer-events: none;
-
-    }
-    h2{
-        pointer-events: none;
-
-    }
-    p{
-        pointer-events: none;
-    }
-}
-
-.contato-titulo {
-    max-width: 750px;
-}
-
-.numero-secao {
-    display: block;
-    color: #777;
-    font-size: 11px;
-    letter-spacing: 2px;
-    margin-bottom: 30px;
-}
-
-.contato-titulo h2 {
-    font-family: 'Neue Montreal', 'Space Grotesk', sans-serif;
-    font-size: clamp(45px, 7vw, 95px);
-    font-weight: 500;
-    line-height: .95;
-    letter-spacing: -5px;
-    margin: 0;
-}
-
-.contato-titulo h2 span {
-    color: #a104d1;
-}
-
-.contato-titulo p {
-    color: #888;
-    font-size: 15px;
-    line-height: 1.7;
-    margin: 30px 0;
-}
-
-.btn-contato {
-    display: inline-flex;
-    align-items: center;
-    gap: 25px;
-    background: white;
-    color: black;
-    padding: 17px 22px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-size: 13px;
-    transition: .3s ease;
-}
-
-.btn-contato:hover {
-    background: #a104d1;
-    color: white;
-    transform: translateY(-4px);
-}
-
-.btn-contato span {
-    font-size: 17px;
-}
-
-.contato-redes {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 15px;
-    min-width: 120px;
-}
-
-.contato-redes a {
-    color: #777;
-    text-decoration: none;
-    font-size: 13px;
-    transition: .3s ease;
-}
-
-.contato-redes a:hover {
-    color: white;
-    transform: translateX(5px);
-}
-
-@media (max-width: 768px) {
-
-    .contato {
-        padding: 70px 6% 55px;
+    .experiencia .titulo-secao {
+        justify-content: flex-start;
     }
 
-    .contato-estatisticas {
-        gap: 20px;
-        padding-bottom: 65px;
+    .quatro {
+        top: 4vh;
+        right: 0;
+    }
+
+    .experiencia-card {
+        max-width: 100%;
+        padding-left: 4vw;
+    }
+
+    .estatisticas-container {
+        max-width: 100%;
+        gap: 2vw;
+    }
+
+    .estatistica-card {
+        min-height: 16vh;
+        padding: 4vw 3vw;
+    }
+
+    .contato-container {
+        flex-direction: column;
+        align-items: flex-start;
     }
 
     .contato-conteudo {
-        flex-direction: column;
-        align-items: flex-start;
-        padding-top: 70px;
-    }
-
-    .contato-titulo h2 {
-        letter-spacing: -3px;
+        max-width: 100%;
     }
 
     .contato-redes {
         flex-direction: row;
         flex-wrap: wrap;
-        gap: 20px;
+        gap: 5vw;
+    }
+
+    .rodape-base {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5vh;
+    }
+
+    .sobre-frase {
+        letter-spacing: -1px;
     }
 }
 
+/* ---------- CELULARES PEQUENOS (até 480px) ---------- */
 @media (max-width: 480px) {
+    .menu a,
+    .btn-curriculo {
+        font-size: 3.8vw;
+    }
 
-    .contato-estatisticas {
+    .habilidades-container {
         grid-template-columns: 1fr;
-        gap: 30px;
     }
 
-    .contato-titulo h2 {
-        font-size: 48px;
-    }
-
-    .contato-titulo p {
-        font-size: 13px;
-    }
-}
-
-
-.estatisticas-container {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-    max-width: 1000px;
-    margin: 90px auto 0;
-    padding-top: 35px;
-    border-top: 1px solid #252525;
-}
-
-.estatistica-card {
-    position: relative;
-    min-height: 180px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 25px;
-    overflow: hidden;
-
-    background: linear-gradient(
-        145deg,
-        rgba(255,255,255,0.045),
-        rgba(255,255,255,0.008)
-    );
-
-    border: 1px solid #292929;
-    border-radius: 12px;
-
-    transition: .35s ease;
-    h3{
-        pointer-events: none;
-    }
-    p{
-        pointer-events: none;
-    }
-}
-
-.estatistica-card::before {
-    content: "";
-    position: absolute;
-    width: 120px;
-    height: 120px;
-    right: -55px;
-    top: -55px;
-
-    filter: blur(75px);
-    opacity: 0;
-    transition: .4s ease;
-}
-
-.estatistica-card:hover {
-    transform: translateY(-6px);
-    background: #101010;
-}
-
-.estatistica-card:hover::before {
-    opacity: .35;
-}
-
-.estatistica-card h3 {
-    position: relative;
-    z-index: 1;
-
-    margin: 0;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(38px, 5vw, 65px);
-    font-weight: 500;
-    letter-spacing: -4px;
-    color: #f5f5f5;
-}
-
-.estatistica-card h3::first-letter {
-    color: white;
-}
-
-.estatistica-card p {
-    position: relative;
-    z-index: 1;
-
-    margin: 0;
-    color: #888;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    letter-spacing: .3px;
-}
-
-@media (max-width: 650px) {
     .estatisticas-container {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 10px;
-        margin-top: 55px;
+        grid-template-columns: 1fr;
     }
 
-    .estatistica-card {
-        min-height: 135px;
-        padding: 15px 10px;
+    .sobre-topo {
+        flex-direction: column;
+        align-items: flex-start;
     }
 
-    .estatistica-card h3 {
-        font-size: clamp(25px, 7vw, 38px);
-        letter-spacing: -2px;
+    .rodape-topo {
+        gap: 5vh 4vw;
+    }
+}
+
+/* ---------- CELULAR DEITADO ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+    .inicio,
+    .sobre,
+    .separacao,
+    .textoseparacao,
+    .habilidades,
+    .projetos,
+    .experiencia,
+    .contato {
+        min-height: auto;
     }
 
-    .estatistica-card p {
-        font-size: 10px;
+    .first {
+        height: auto;
+        min-height: 100vh;
     }
 }
